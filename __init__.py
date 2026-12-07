@@ -1,14 +1,21 @@
-"""Held-out evaluation benchmark derived from public datasets and adversarial perturbations."""
+"""llm_shield: Multi-stage security layer for LLM applications."""
 
-from .dataset import HeldoutCase, build_heldout_dataset, split_heldout_dataset
-from .frozen_v2 import build_frozen_v2_dataset
-from .runner import HeldoutReport, run_heldout_benchmark
+from .audit import AuditLogger
+from .engine import ProtectedLLMClient, ProtectedResponse, SecurityLayer, SessionState
+from .middleware import ASGISecurityMiddleware, GuardedChatAdapter
+from .models import Action, Finding, SecurityDecision, SecurityPolicy, Severity, ThreatCategory
 
 __all__ = [
-    "HeldoutCase",
-    "HeldoutReport",
-    "build_frozen_v2_dataset",
-    "build_heldout_dataset",
-    "split_heldout_dataset",
-    "run_heldout_benchmark",
+    "ASGISecurityMiddleware",
+    "Action",
+    "AuditLogger",
+    "Finding",
+    "GuardedChatAdapter",
+    "ProtectedLLMClient",
+    "ProtectedResponse",
+    "SecurityDecision",
+    "SecurityLayer",
+    "SecurityPolicy",
+    "Severity",
+    "ThreatCategory",
 ]
