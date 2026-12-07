@@ -1,21 +1,18 @@
-"""llm_shield: Multi-stage security layer for LLM applications."""
+"""Security detectors package."""
 
-from .audit import AuditLogger
-from .engine import ProtectedLLMClient, ProtectedResponse, SecurityLayer, SessionState
-from .middleware import ASGISecurityMiddleware, GuardedChatAdapter
-from .models import Action, Finding, SecurityDecision, SecurityPolicy, Severity, ThreatCategory
+from .dlp import DLPDetector
+from .injection import InjectionDetector
+from .intent_layer import SemanticIntentDetector
+from .jailbreak import JailbreakDetector
+from .ml_classifier import MLClassifierDetector, ThreatClassifier
+from .tool_guard import ToolGuard
 
 __all__ = [
-    "ASGISecurityMiddleware",
-    "Action",
-    "AuditLogger",
-    "Finding",
-    "GuardedChatAdapter",
-    "ProtectedLLMClient",
-    "ProtectedResponse",
-    "SecurityDecision",
-    "SecurityLayer",
-    "SecurityPolicy",
-    "Severity",
-    "ThreatCategory",
+    "DLPDetector",
+    "InjectionDetector",
+    "JailbreakDetector",
+    "MLClassifierDetector",
+    "SemanticIntentDetector",
+    "ThreatClassifier",
+    "ToolGuard",
 ]
